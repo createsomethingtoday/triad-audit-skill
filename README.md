@@ -4,36 +4,52 @@ A Claude Code skill for systematic code reduction using the Subtractive Triad fr
 
 ## What's Included
 
-- **SKILL.md** — Instructions for Claude Code to run systematic audits
+- **SKILL.md** — Claude Code skill with YAML frontmatter for automatic activation
 - **TEMPLATE.md** — Blank audit report template
 
 ## Quick Install
 
 ```bash
-# Copy to your project's Claude skills directory
-mkdir -p .claude/skills
-cp -r . .claude/skills/triad-audit
+# Clone to your project's skills directory
+git clone https://github.com/createsomethingtoday/triad-audit-skill .claude/skills/triad-audit
+
+# Or to your personal skills (available across all projects)
+git clone https://github.com/createsomethingtoday/triad-audit-skill ~/.claude/skills/triad-audit
 ```
 
-Or clone directly:
+## Requirements
+
+Install **Ground MCP** for automated duplicate/dead code detection:
 
 ```bash
-git clone https://github.com/createsomethingtoday/triad-audit-skill .claude/skills/triad-audit
+npm install -g @createsomething/ground-mcp
+```
+
+Add to `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "ground": {
+      "command": "ground-mcp"
+    }
+  }
+}
 ```
 
 ## Usage
 
-Ask Claude:
+The skill activates automatically when you ask Claude to:
+
+- "Run a triad audit on src/"
+- "Audit this codebase for dead code"
+- "Review this PR through the Subtractive Triad"
+- "Does this code earn its existence?"
+
+Or invoke directly:
 
 ```
-Run a Subtractive Triad audit on src/
-```
-
-Or for a specific focus:
-
-```
-Apply the Subtractive Triad to src/components/
-Focus on: unused exports and dead code
+/triad-audit
 ```
 
 ## The Framework
@@ -50,9 +66,15 @@ This framework reduced 155 scripts to 13 (92% reduction) in a production system.
 
 Read the full case study: [Kickstand Triad Audit](https://createsomething.io/papers/kickstand-triad-audit)
 
+## Links
+
+- [Ground MCP on npm](https://www.npmjs.com/package/@createsomething/ground-mcp)
+- [CREATE SOMETHING Agency](https://createsomething.agency)
+- [Agent Skills Documentation](https://docs.claude.com/en/docs/agents-and-tools/agent-skills)
+
 ## License
 
-MIT — Use freely.
+MIT
 
 ---
 
